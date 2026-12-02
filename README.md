@@ -7,6 +7,8 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Deps](https://img.shields.io/badge/dependencies-none-brightgreen)](pyproject.toml)
 
+> 📖 **技术拆解长文：[INTRO.md](INTRO.md)** —— 7 个真正会踩的坑（时点泄漏 / 中文分词 / 分段 / rubric 归零 / 选句 / 课程卡死 / 成本负收益）+ 3 个可复用模板 + 完整复现路径。
+
 ---
 
 ## 它解决什么问题
