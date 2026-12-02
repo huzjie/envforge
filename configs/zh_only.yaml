@@ -1,0 +1,13 @@
+# 纯中文语料档：bigram 分词在中文上的表现
+corpus:
+  dir: data/corpus
+  max_chars: 800
+
+web:
+  snippet_width: 200
+  distractors: 4
+
+questions:
+  n: 30
+  max_hops: 3
+  seed: 31

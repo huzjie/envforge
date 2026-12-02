@@ -1,0 +1,18 @@
+[Unit]
+Description=envforge offline search environment
+After=network.target
+
+[Service]
+Type=simple
+User=envforge
+WorkingDirectory=/opt/envforge
+Environment=ENVFORGE_LOG=info
+ExecStartPre=/usr/bin/python3 -m envforge --config configs/default.yaml build-index --out artifacts/index
+ExecStart=/usr/bin/python3 -m envforge --config configs/default.yaml serve --host 127.0.0.1 --port 8080
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

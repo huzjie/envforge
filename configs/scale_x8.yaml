@@ -1,0 +1,17 @@
+# 规模压测：配合 corpus.synth 扩到 8 倍，观察索引与延迟
+corpus:
+  dir: data/corpus
+  max_chars: 1000
+
+index:
+  k1: 1.5
+  b: 0.8
+
+web:
+  distractors: 6
+  fault_rate: 0.02
+  seed: 37
+
+questions:
+  n: 40
+  seed: 41

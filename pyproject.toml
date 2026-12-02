@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "envforge"
+version = "1.0.0"
+description = "Offline search environment compiler for long-horizon deep-research agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "envforge contributors" }]
+keywords = ["deep-research", "agent", "rl", "search", "bm25", "offline", "llm"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[project.scripts]
+envforge = "envforge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/huzjie/envforge"
+Documentation = "https://github.com/huzjie/envforge/tree/main/docs"
+
+[tool.setuptools]
+packages = [
+    "envforge",
+    "envforge.corpus",
+    "envforge.index",
+    "envforge.web",
+    "envforge.questions",
+    "envforge.agents",
+    "envforge.rl",
+    "envforge.eval",
+    "envforge.server",
+    "envforge.observability",
+    "envforge.utils",
+]
+
+[tool.setuptools.package-data]
+envforge = ["py.typed"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

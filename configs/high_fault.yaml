@@ -1,0 +1,14 @@
+# 故障档：30% 故障率，训练「环境不可靠」下的鲁棒性
+web:
+  as_of: 2026-12-01
+  distractors: 5
+  fault_rate: 0.3
+  seed: 43
+
+agent:
+  max_tool_calls: 150
+  strategy: plan_then_search
+
+questions:
+  n: 20
+  seed: 47

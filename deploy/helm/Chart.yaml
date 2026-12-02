@@ -1,0 +1,16 @@
+apiVersion: v2
+name: envforge
+description: Offline search environment compiler for deep-research agents
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - deep-research
+  - agent
+  - rl
+  - bm25
+home: https://github.com/huzjie/envforge
+sources:
+  - https://github.com/huzjie/envforge
+maintainers:
+  - name: envforge contributors

@@ -1,0 +1,19 @@
+# 消融：把上下文压到 8K，验证「长上下文是否真的必要」
+# 训练侧对比用：同题同策略，只改预算
+corpus:
+  dir: data/corpus
+
+web:
+  distractors: 4
+  fault_rate: 0.03
+
+questions:
+  n: 24
+  max_hops: 3
+  seed: 19
+
+agent:
+  max_tool_calls: 10
+  max_tokens: 8000
+  max_seconds: 120
+  strategy: plan_then_search

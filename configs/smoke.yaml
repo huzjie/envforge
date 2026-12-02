@@ -1,0 +1,21 @@
+# 冒烟：5 题、单跳、零干扰，CI 里跑这个
+corpus:
+  dir: data/corpus
+
+web:
+  as_of: 2026-12-01
+  distractors: 0
+  fault_rate: 0.0
+
+questions:
+  n: 5
+  max_hops: 1
+  seed: 3
+
+agent:
+  max_tool_calls: 8
+  max_tokens: 8000
+  strategy: plan_then_search
+
+rl:
+  group_size: 2

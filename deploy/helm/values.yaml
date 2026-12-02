@@ -1,0 +1,44 @@
+replicaCount: 2
+
+image:
+  repository: envforge
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+
+env:
+  ENVFORGE_LOG: info
+
+config:
+  corpusDir: /app/data/corpus
+  asOf: "2026-12-01"
+  maxChars: 1200
+  distractors: 3
+  faultRate: 0.05
+  questionsN: 40
+
+persistence:
+  enabled: false
+  existingClaim: ""
+  size: 20Gi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

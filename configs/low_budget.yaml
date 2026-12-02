@@ -1,0 +1,13 @@
+# 预算档：只给 12 次工具调用，测「有预算约束时是否还答得对」
+agent:
+  max_tool_calls: 12
+  max_tokens: 24000
+  max_seconds: 90
+  strategy: plan_then_search
+
+questions:
+  n: 20
+  seed: 53
+
+web:
+  distractors: 4

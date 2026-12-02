@@ -1,0 +1,27 @@
+# 训练档：注入故障 + 长上下文预算，贴近 DR-Tulu2 的训练设定
+corpus:
+  dir: data/corpus
+  max_chars: 1400
+  overlap: 120
+
+web:
+  as_of: 2026-12-01
+  distractors: 6
+  fault_rate: 0.08
+  seed: 13
+
+questions:
+  n: 60
+  max_hops: 3
+  seed: 17
+
+agent:
+  max_tool_calls: 150
+  max_tokens: 128000
+  max_seconds: 900
+  strategy: plan_then_search
+
+rl:
+  group_size: 8
+  step_penalty: 0.0015
+  clip: 2.5

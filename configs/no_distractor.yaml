@@ -1,0 +1,8 @@
+# 消融：去掉干扰项，看检索与作答的上限
+web:
+  distractors: 0
+  fault_rate: 0.0
+
+questions:
+  n: 24
+  seed: 11

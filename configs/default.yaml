@@ -1,0 +1,50 @@
+# 默认配置：小语料 + 中等干扰 + 无故障
+corpus:
+  dir: data/corpus
+  min_chars: 80
+  max_chars: 1200
+  overlap: 80
+  dedupe_threshold: 3
+
+index:
+  k1: 1.2
+  b: 0.75
+  top_k: 10
+
+web:
+  as_of: 2026-12-01
+  snippet_width: 240
+  distractors: 3
+  fault_rate: 0.0
+  latency_ms: 8
+  seed: 7
+
+questions:
+  n: 20
+  max_hops: 3
+  as_of: 2026-12-01
+  seed: 11
+
+agent:
+  max_tool_calls: 150
+  max_tokens: 128000
+  max_seconds: 600
+  strategy: plan_then_search
+  skill: 0.7
+
+rl:
+  group_size: 8
+  coverage_weight: 1.0
+  citation_weight: 0.2
+  efficiency_weight: 0.05
+  step_penalty: 0.002
+  clip: 2.5
+
+cost:
+  live_search_usd: 0.0005
+  live_search_latency_s: 186
+  sim_search_usd: 0.000002
+  sim_search_latency_s: 0.8
+
+logging:
+  level: info

@@ -1,0 +1,15 @@
+# 干净评测：零故障、三干扰，作为对照基线
+web:
+  as_of: 2026-12-01
+  distractors: 3
+  fault_rate: 0.0
+  seed: 7
+
+questions:
+  as_of: 2026-12-01
+  n: 24
+  seed: 11
+
+agent:
+  max_tool_calls: 150
+  strategy: plan_then_search

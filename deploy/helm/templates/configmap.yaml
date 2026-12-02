@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "envforge.fullname" . }}-config
+  labels:
+    {{- include "envforge.labels" . | nindent 4 }}
+data:
+  default.yaml: |
+    corpus:
+      dir: {{ .Values.config.corpusDir }}
+      max_chars: {{ .Values.config.maxChars }}
+    web:
+      as_of: "{{ .Values.config.asOf }}"
+      distractors: {{ .Values.config.distractors }}
+      fault_rate: {{ .Values.config.faultRate }}
+    questions:
+      n: {{ .Values.config.questionsN }}
+      as_of: "{{ .Values.config.asOf }}"

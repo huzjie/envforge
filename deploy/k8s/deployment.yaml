@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: envforge
+  namespace: envforge
+  labels:
+    app.kubernetes.io/name: envforge
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: envforge
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: envforge
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: envforge
+          image: envforge:1.0.0
+          imagePullPolicy: IfNotPresent
+          args: ["--config", "/etc/envforge/default.yaml", "serve", "--host", "0.0.0.0", "--port", "8080"]
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ENVFORGE_LOG
+              value: info
+          volumeMounts:
+            - name: config
+              mountPath: /etc/envforge
+              readOnly: true
+            - name: corpus
+              mountPath: /app/data/corpus
+              readOnly: true
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "512Mi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 30
+      volumes:
+        - name: config
+          configMap:
+            name: envforge-config
+        - name: corpus
+          persistentVolumeClaim:
+            claimName: envforge-corpus

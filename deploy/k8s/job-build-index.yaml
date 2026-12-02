@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: envforge-build-index
+  namespace: envforge
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: build
+          image: envforge:1.0.0
+          args: ["--config", "/etc/envforge/default.yaml", "build-index", "--out", "/app/artifacts/index"]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/envforge
+              readOnly: true
+            - name: corpus
+              mountPath: /app/data/corpus
+              readOnly: true
+            - name: artifacts
+              mountPath: /app/artifacts
+      volumes:
+        - name: config
+          configMap:
+            name: envforge-config
+        - name: corpus
+          persistentVolumeClaim:
+            claimName: envforge-corpus
+        - name: artifacts
+          emptyDir: {}

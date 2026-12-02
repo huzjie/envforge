@@ -1,0 +1,18 @@
+envforge {{ .Chart.AppVersion }} 已部署。
+
+1. 查看健康状态：
+
+   kubectl port-forward svc/{{ include "envforge.fullname" . }} 8080:{{ .Values.service.port }}
+   curl -s localhost:8080/health | python -m json.tool
+
+2. 打一次检索：
+
+   curl -s -X POST localhost:8080/v1/search \
+     -H 'Content-Type: application/json' \
+     -d '{"query": "液冷 PUE"}'
+
+3. 当前时点：{{ .Values.config.asOf }}
+   故障率：{{ .Values.config.faultRate }}
+   干扰项：{{ .Values.config.distractors }}
+
+注意：本服务无鉴权，请勿直接暴露到公网。

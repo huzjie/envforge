@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: envforge-config
+  namespace: envforge
+data:
+  default.yaml: |
+    corpus:
+      dir: /app/data/corpus
+      max_chars: 1200
+      overlap: 80
+    index:
+      k1: 1.2
+      b: 0.75
+    web:
+      as_of: "2026-12-01"
+      distractors: 3
+      fault_rate: 0.05
+    questions:
+      n: 40
+      max_hops: 3
+      as_of: "2026-12-01"
+    agent:
+      max_tool_calls: 150
+      max_tokens: 128000
+    logging:
+      level: info

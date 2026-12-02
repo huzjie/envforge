@@ -1,0 +1,15 @@
+# 对抗评测：高故障率 + 大量干扰 + 时点前移（更少证据）
+web:
+  as_of: 2026-09-15
+  distractors: 8
+  fault_rate: 0.15
+  seed: 23
+
+questions:
+  as_of: 2026-09-15
+  n: 24
+  seed: 29
+
+agent:
+  max_tool_calls: 150
+  strategy: plan_then_search
